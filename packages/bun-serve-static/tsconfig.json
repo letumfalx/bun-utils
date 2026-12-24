@@ -1,4 +1,7 @@
 {
-  "extends": "@repo/tsconfig/browser.json",
+  "extends": "@letumfalx/tsconfig",
+  "compilerOptions": {
+    "types": ["bun", "node"]
+  },
   "include": ["index.ts"]
 }

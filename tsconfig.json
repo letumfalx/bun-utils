@@ -1,0 +1,8 @@
+{
+  "extends": "@letumfalx/tsconfig",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["./eslint.config.mjs"],
+  "exclude": []
+}

@@ -48,7 +48,7 @@ export type WithSocketIOOptions<
 
 export interface WithSocketIOReturnType {
   <TWebSocketData, TRoute extends string = string>(
-    serveOptions?: undefined | Bun.Serve.Options<TWebSocketData, TRoute>
+    serveOptions?: Bun.Serve.Options<TWebSocketData, TRoute>
   ): Bun.Serve.Options<TWebSocketData | WebSocketData, TRoute>;
 }
 
@@ -122,7 +122,7 @@ export function withSocketIO<
   const { register, socketIO: socketIOOptions = {} } = options;
 
   return function <TWebSocketData, TRoute extends string = string>(
-    serveOptions?: undefined | Bun.Serve.Options<TWebSocketData, TRoute>
+    serveOptions?: Bun.Serve.Options<TWebSocketData, TRoute>
   ): Bun.Serve.Options<TWebSocketData | WebSocketData, TRoute> {
     const io = new Server<TListenEvents, TEmitEvents>();
     const path = fixInputPath(socketIOOptions.path ?? "/socket.io/");
@@ -133,7 +133,9 @@ export function withSocketIO<
     io.bind(engine);
 
     if (typeof register === "function") {
-      io.on("connection", (socket) => register(socket, io));
+      io.on("connection", (socket) => {
+        register(socket, io);
+      });
     } else {
       const list =
         register instanceof Map
@@ -144,7 +146,9 @@ export function withSocketIO<
             ][]);
 
       for (const [namespace, registerFn] of list) {
-        io.of(namespace).on("connection", (socket) => registerFn(socket, io));
+        io.of(namespace).on("connection", (socket) => {
+          registerFn(socket, io);
+        });
       }
     }
 
@@ -164,7 +168,7 @@ export function withSocketIO<
           return serveOptions.fetch.call(server, request, server);
         }
       },
-    } as Bun.Serve.Options<TWebSocketData | WebSocketData, TRoute>;
+    };
   };
 }
 

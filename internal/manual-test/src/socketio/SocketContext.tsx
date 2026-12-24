@@ -1,6 +1,6 @@
 import { createContext, type FunctionComponent } from "preact";
-import type { PropsWithChildren } from "preact/compat";
-import { useContext, useEffect, useState } from "preact/hooks";
+import { use, type PropsWithChildren } from "preact/compat";
+import { useEffect, useState } from "preact/hooks";
 import { io, type Socket } from "socket.io-client";
 import type { ClientEmitSocketEvents, ServerEmitSocketEvents } from "../types";
 import { useAppendLog } from "./LogContext";
@@ -10,7 +10,7 @@ type AppSocket = Socket<ServerEmitSocketEvents, ClientEmitSocketEvents>;
 const SocketContext = createContext<null | AppSocket>(null);
 
 export function useSocket() {
-  const socket = useContext(SocketContext);
+  const socket = use(SocketContext);
   if (!socket) throw new Error("SocketContextProvider not initialized");
   return socket;
 }
@@ -38,13 +38,16 @@ export const SocketContextProvider: FunctionComponent<PropsWithChildren> = ({
 
   useEffect(() => {
     if (socket) {
-      const handleConnect = () =>
+      const handleConnect = () => {
         appendToLogs({ type: "connected", value: socket.id ?? "unknown ID" });
-      const handleDisconnect = (reason: Socket.DisconnectReason) =>
+      };
+
+      const handleDisconnect = (reason: Socket.DisconnectReason) => {
         appendToLogs({
           type: "disconnected",
           value: reason,
         });
+      };
 
       socket.on("connect", handleConnect);
       socket.on("disconnect", handleDisconnect);
@@ -54,6 +57,8 @@ export const SocketContextProvider: FunctionComponent<PropsWithChildren> = ({
         socket.off("disconnect", handleDisconnect);
       };
     }
+
+    return;
   }, [appendToLogs, socket]);
 
   return (

@@ -1,6 +1,7 @@
 {
-  "extends": "@repo/tsconfig/browser.json",
+  "extends": "@letumfalx/tsconfig/browser.json",
   "compilerOptions": {
+    "types": ["bun"],
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
   },

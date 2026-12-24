@@ -95,25 +95,26 @@ export const Actions: FunctionComponent = () => {
   const [disabledList, setDisabledList] = useState<string[]>([]);
 
   useEffect(() => {
-    if (socket) {
-      setDisabledList(
-        socket.connected
-          ? CONNECTED_DISABLED_ACTIONS
-          : DISCONNECTED_DISABLED_ACTIONS
-      );
+    setDisabledList(
+      socket.connected
+        ? CONNECTED_DISABLED_ACTIONS
+        : DISCONNECTED_DISABLED_ACTIONS
+    );
 
-      const handleConnect = () => setDisabledList(CONNECTED_DISABLED_ACTIONS);
-      const handleDisconnect = () =>
-        setDisabledList(DISCONNECTED_DISABLED_ACTIONS);
+    const handleConnect = () => {
+      setDisabledList(CONNECTED_DISABLED_ACTIONS);
+    };
+    const handleDisconnect = () => {
+      setDisabledList(DISCONNECTED_DISABLED_ACTIONS);
+    };
 
-      socket.on("connect", handleConnect);
-      socket.on("disconnect", handleDisconnect);
+    socket.on("connect", handleConnect);
+    socket.on("disconnect", handleDisconnect);
 
-      return () => {
-        socket.off("connect", handleConnect);
-        socket.off("disconnect", handleDisconnect);
-      };
-    }
+    return () => {
+      socket.off("connect", handleConnect);
+      socket.off("disconnect", handleDisconnect);
+    };
   }, [socket]);
 
   return (
