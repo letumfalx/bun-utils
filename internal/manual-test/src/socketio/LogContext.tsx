@@ -1,6 +1,6 @@
 import { createContext, type FunctionComponent } from "preact";
-import type { ContextType, PropsWithChildren } from "preact/compat";
-import { useCallback, useContext, useMemo, useState } from "preact/hooks";
+import { use, type ContextType, type PropsWithChildren } from "preact/compat";
+import { useCallback, useMemo, useState } from "preact/hooks";
 import type { Socket } from "socket.io-client";
 import type { ClientEmitSocketEvents, ServerEmitSocketEvents } from "../types";
 
@@ -47,7 +47,7 @@ const LogContext = createContext<null | {
 type LogContextValue = Exclude<ContextType<typeof LogContext>, null>;
 
 function useLogContext() {
-  const logContextValue = useContext(LogContext);
+  const logContextValue = use(LogContext);
   if (!logContextValue) {
     throw new Error("LogContext not initialized");
   }

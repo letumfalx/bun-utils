@@ -46,13 +46,13 @@ export function withServeStatic(
 ) {
   const {
     pathPrefix: pathPrefixOption = "",
-    publicDirectory = `${resolve(process.cwd(), "public")}`,
+    publicDirectory = resolve(process.cwd(), "public"),
   } = options;
 
   const pathPrefix = fixInputPath(pathPrefixOption);
 
   return function <TWebSocketData, TRoute extends string = string>(
-    serveOptions?: undefined | Bun.Serve.Options<TWebSocketData, TRoute>
+    serveOptions?: Bun.Serve.Options<TWebSocketData, TRoute>
   ): Bun.Serve.Options<TWebSocketData, TRoute> {
     return {
       ...serveOptions,

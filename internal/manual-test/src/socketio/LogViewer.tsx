@@ -11,6 +11,7 @@ export const LogViewer: FunctionComponent = () => {
       {logs.map(({ timestamp, ...log }, index) => (
         <div
           class="flex flex-row gap-2 rounded-2xl border-l-8 border-l-transparent px-1.5 py-2 first:mt-auto last:bg-gray-100"
+          // eslint-disable-next-line @eslint-react/no-array-index-key -- nothing else to use as key
           key={index}
         >
           <div class="shrink-0 grow-0 font-semibold whitespace-nowrap">

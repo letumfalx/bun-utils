@@ -2,25 +2,30 @@
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
     "build": {
+      "description": "Run all build tasks on all buildable packages.",
       "cache": true,
-      "description": "Run all build tasks on all buildable packages."
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
     },
     "dev": {
-      "cache": false,
       "description": "Run all dev scripts on each packages.",
-      "persistent": true
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["^build"]
     },
-    "lint:check": {
+    "//#eslint:check": {
+      "description": "Runs the global lint check script.",
       "cache": true,
-      "description": "Runs linting tasks on all packages."
+      "outputs": []
     },
-    "lint:fix": {
+    "//#eslint:fix": {
+      "description": "Runs the global lint fix script.",
       "cache": true,
-      "description": "Runs linting tasks on all packages, fix anything fixable."
+      "outputs": []
     },
     "type:check": {
-      "cache": true,
-      "description": "Runs type checking on all packages."
+      "description": "Runs type checking on all packages.",
+      "cache": true
     }
   }
 }
